@@ -1,0 +1,40 @@
+public static void GetEvenMultiples(int firstParam, int secondParam)
+{
+	if (firstParam < 1 || secondParam < 1)
+	{
+		Console.WriteLine("Both parameters must be positive integers");
+		return;
+	}
+	
+	int incrementValue, endValue, loopValue;
+	
+	if (secondParam > firstParam)
+	{
+		incrementValue = firstParam;
+		endValue = secondParam;
+	}
+	else
+	{
+		incrementValue = secondParam;
+		endValue = firstParam;				
+	}
+	
+	List<int> evenList = new List<int>();
+	
+	loopValue = incrementValue;
+	
+	while (loopValue <= endValue)
+	{
+		if (loopValue % 2 == 0)
+			evenList.Add(loopValue);
+			
+		loopValue += incrementValue;
+	}
+
+	if (evenList.Count == 0)
+	{
+		Console.WriteLine("No even numbers found");
+		return;
+	}
+	Console.WriteLine(string.Join(", ", evenList));
+}

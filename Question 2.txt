@@ -1,0 +1,63 @@
+public class Vehicle
+{
+	public enum VehicleType
+	{
+		Car,
+		Motorcycle,
+		Bus
+	}
+	public VehicleType Type;
+	
+	public string Make;
+	public string Model;
+	public int Wheels;
+	public int Passengers;
+	public double Length;
+	public double Weight;
+}
+
+public class ParkingLotSpace
+{
+	public int IdNumber;
+}
+
+public class Garage
+{
+	public int IdNumber;
+	public bool isCompact;
+}
+
+public class VehicleParkingLocation
+{
+	public Dictionary<ParkingLotSpace, Vehicle?> LotVehicles = new Dictionary<ParkingLotSpace, Vehicle?>();
+	public Dictionary<Garage, Vehicle?> GarageVehicles = new Dictionary<Garage, Vehicle?>();
+	public Dictionary<Garage, Vehicle?> CompactGarageVehicles = new Dictionary<Garage, Vehicle?>();	
+	
+	public void AddVehicle(Vehicle vehicleToAdd)
+	{
+		var CompactGarageKey = this.CompactGarageVehicles.FirstOrDefault(x => x.Value == null).Key;
+		if (CompactGarageKey != null
+			&& (vehicleToAdd.Type == Vehicle.VehicleType.Car || vehicleToAdd.Type == Vehicle.VehicleType.Motorcycle)
+			&& vehicleToAdd.Weight < 1500)
+		{
+			CompactGarageVehicles[CompactGarageKey] = vehicleToAdd;
+			return;
+		}
+		
+		var GarageKey = this.GarageVehicles.FirstOrDefault(x => x.Value == null).Key;
+		if (GarageKey != null
+			&& (vehicleToAdd.Type == Vehicle.VehicleType.Car || vehicleToAdd.Type == Vehicle.VehicleType.Motorcycle))
+		{
+			GarageVehicles[GarageKey] = vehicleToAdd;
+			return;
+		}
+
+		var LotKey = this.LotVehicles.FirstOrDefault(x => x.Value == null).Key;
+		if (LotKey != null)
+		{
+			LotVehicles[LotKey] = vehicleToAdd;
+		}
+		else
+			throw new Exception("Could not find an empty place to put this vehicle.");
+	}
+}
